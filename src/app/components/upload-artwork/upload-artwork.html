@@ -1,0 +1,91 @@
+<div class="modal-backdrop" (click)="onClose()">
+  <div class="modal-content upload-modal-box animate-fade-in-up" (click)="$event.stopPropagation()">
+    <button class="close-modal-btn" (click)="onClose()" aria-label="Close upload dialog">
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+      </svg>
+    </button>
+
+    <div class="upload-header">
+      <h3 class="modal-box-title">{{ artworkToEdit() ? 'Edit Drawing/Art Details' : 'Upload New Drawing/Art' }}</h3>
+      <p class="modal-box-subtitle">{{ artworkToEdit() ? 'Update the e-commerce fields and ingredients list for this artwork.' : 'Fill in the fields like an e-commerce product catalog so your visitors can check all ingredients used!' }}</p>
+    </div>
+
+    <div class="upload-form-grid">
+      <!-- Left: Image Drag & Drop Uploader -->
+      <div class="form-image-uploader">
+        <span class="field-label">Artwork Photograph (Required)</span>
+        
+        <div class="image-dropzone">
+          @if (newImageBase64()) {
+            <div class="uploaded-image-preview">
+              <img [src]="newImageBase64()" alt="Uploaded Drawing Preview" class="preview-img-display">
+              <button type="button" class="clear-preview-btn" (click)="newImageBase64.set('')">Change Image</button>
+            </div>
+          } @else {
+            <label for="artwork-file" class="dropzone-label">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="dropzone-icon">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v6m3-3H9m12 0a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+              <span class="dropzone-title">Select artwork image file</span>
+              <span class="dropzone-desc">PNG, JPG, or WEBP (Max 3.5MB)</span>
+            </label>
+          }
+          <input type="file" id="artwork-file" accept="image/*" class="file-input-hidden" (change)="handleImageUpload($event)">
+        </div>
+      </div>
+
+      <!-- Right: Inputs Details -->
+      <div class="form-inputs-box">
+        <div class="form-row">
+          <div class="form-col">
+            <label for="art-title" class="field-label">Artwork Title*</label>
+            <input type="text" id="art-title" class="text-input" placeholder="e.g. Whispering Woods" [(ngModel)]="newTitle">
+          </div>
+          <div class="form-col">
+            <label for="art-category" class="field-label">Category*</label>
+            <select id="art-category" class="select-input" [(ngModel)]="newCategory">
+              <option value="cardboard">Cardboard Relief</option>
+              <option value="painting">Acrylic Painting</option>
+              <option value="sketch">Sketch / Pencil Art</option>
+              <option value="mixed">Mixed Media</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-col">
+            <label for="art-dimensions" class="field-label">Dimensions (Size)</label>
+            <input type="text" id="art-dimensions" class="text-input" placeholder="e.g. 18 x 24 inches" [(ngModel)]="newDimensions">
+          </div>
+          <div class="form-col">
+            <label for="art-date" class="field-label">Completion Date</label>
+            <input type="month" id="art-date" class="text-input" [(ngModel)]="newCompletionDate">
+          </div>
+        </div>
+
+        <div class="form-row single-col">
+          <label for="art-mediums" class="field-label">Materials Used (Comma-separated list)*</label>
+          <input type="text" id="art-mediums" class="text-input" placeholder="e.g. Recycled Box, Heavy Acrylic, Gold Leaf, Varnish" [(ngModel)]="newMediumsString">
+          <span class="input-hint">List your ingredients like an e-commerce specification!</span>
+        </div>
+
+        <div class="form-row single-col">
+          <label for="art-desc" class="field-label">Story & Description</label>
+          <textarea id="art-desc" class="textarea-input" placeholder="Describe the idea behind your cardboard painting..." rows="4" [(ngModel)]="newDescription"></textarea>
+        </div>
+
+        @if (uploadError()) {
+          <p class="error-msg-box">{{ uploadError() }}</p>
+        }
+
+        <div class="form-actions-row">
+          <button type="button" class="secondary-btn" (click)="onClose()">Cancel</button>
+          <button type="button" class="primary-btn" (click)="onSubmit()">
+            {{ artworkToEdit() ? 'Save Changes' : 'Add to Exhibition' }}
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

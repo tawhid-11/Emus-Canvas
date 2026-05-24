@@ -1,0 +1,63 @@
+<header class="glass-navbar">
+  <div class="nav-container">
+    <div class="logo">
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="logo-icon">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M9.53 16.122l.75 3.128 2.077-1.917 2.9 2.013 1.244-1.777-2.9-2.013 1.917-2.077-3.128-.75L9.53 16.122zM14.018 11.982a7.5 7.5 0 10-10.606-10.606 7.5 7.5 0 0010.606 10.606z" />
+      </svg>
+      <span class="logo-text">Emu's <span class="accent-color">Canvas</span></span>
+      @if (isLoggedIn()) {
+        <span class="admin-badge">Admin</span>
+      }
+    </div>
+    
+    <nav class="nav-links">
+      <a href="#gallery" class="nav-link">Gallery</a>
+      <a href="#about" class="nav-link">About Artist</a>
+      @if (isLoggedIn()) {
+        <a href="#reset" class="nav-link reset-link" (click)="onResetPortfolio($event)">Reset Portfolio</a>
+      }
+    </nav>
+
+    <div class="nav-actions">
+      <!-- Theme Switcher -->
+      <button class="icon-btn theme-toggle" (click)="onToggleTheme()" aria-label="Toggle Theme">
+        @if (isDarkMode()) {
+          <!-- Sun Icon -->
+          <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m0 13.5V21M4.93 4.93l1.68 1.68m10.78 10.78l1.68 1.68M3 12h2.25m13.5 0H21M6.61 17.39l1.68-1.68m10.78-10.78l1.68-1.68M12 7.5a4.5 4.5 0 110 9 4.5 4.5 0 010-9z" />
+          </svg>
+        } @else {
+          <!-- Moon Icon -->
+          <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 12.83A9.53 9.53 0 0112 21.75c-5.275 0-9.56-4.245-9.56-9.56a9.53 9.53 0 018.92-9.558 7.5 7.5 0 0010.39 10.39z" />
+          </svg>
+        }
+      </button>
+
+      <!-- Auth Action Trigger -->
+      @if (!isLoggedIn()) {
+        <button class="secondary-btn auth-btn" (click)="onLogin()">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="btn-icon">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z" />
+          </svg>
+          <span>Login</span>
+        </button>
+      } @else {
+        <button class="secondary-btn auth-btn" (click)="onLogout()">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="btn-icon">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 10.5V6.75a4.5 4.5 0 119 0v3.75M3.75 21.75h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H3.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z" />
+          </svg>
+          <span>Logout</span>
+        </button>
+
+        <!-- Add Artwork Trigger -->
+        <button class="primary-btn add-btn" (click)="onOpenUpload()">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" class="btn-icon">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+          </svg>
+          <span>Upload Art</span>
+        </button>
+      }
+    </div>
+  </div>
+</header>

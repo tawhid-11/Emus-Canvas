@@ -1,0 +1,69 @@
+<section id="gallery" class="gallery-section">
+  <div class="section-header">
+    <div>
+      <div class="section-badge">Exhibition Space</div>
+      <h2 class="section-title">The Art Gallery</h2>
+    </div>
+    
+    <!-- E-commerce category filters -->
+    <div class="filter-tabs">
+      @for (tab of ['All', 'Cardboard', 'Painting', 'Sketch', 'Mixed']; track tab) {
+        <button 
+          [class]="activeFilter() === tab ? 'filter-tab-active' : 'filter-tab'"
+          (click)="onSetFilter(tab)"
+        >
+          {{ tab === 'Mixed' ? 'Mixed Media' : tab }}
+        </button>
+      }
+    </div>
+  </div>
+
+  <!-- Art grid -->
+  <div class="gallery-grid animate-fade-in-scale">
+    @for (art of artworks(); track art.id) {
+      <div class="art-card" (click)="onSelectArtwork(art)">
+        <div class="art-image-wrapper">
+          <img [src]="art.image" [alt]="art.title" class="art-image">
+          <div class="card-overlay">
+            <span class="view-overlay-btn">View Details</span>
+          </div>
+          <span class="card-category-badge">{{ art.category }}</span>
+        </div>
+
+        <div class="art-info">
+          <h3 class="art-card-title">{{ art.title }}</h3>
+          
+          <!-- Materials / Components Preview -->
+          <div class="art-materials-preview">
+            @for (med of art.mediums.slice(0, 3); track med) {
+              <span class="mini-material-pill">{{ med }}</span>
+            }
+            @if (art.mediums.length > 3) {
+              <span class="mini-material-pill-more">+{{ art.mediums.length - 3 }}</span>
+            }
+          </div>
+
+          <div class="art-card-footer">
+            <span class="art-dimensions">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="mini-icon">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3.75v16.5m0-16.5h16.5m-16.5 0L19.5 19.5M19.5 3.75v16.5m0-16.5H3.75" />
+              </svg>
+              {{ art.dimensions }}
+            </span>
+            <span class="art-date">{{ art.completionDate }}</span>
+          </div>
+        </div>
+      </div>
+    } @empty {
+      <div class="empty-gallery-state">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="empty-icon">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 13.5h3.86a2.25 2.25 0 012.008 1.24l.885 1.77a2.25 2.25 0 002.007 1.24h1.98a2.25 2.25 0 002.007-1.24l.885-1.77a2.25 2.25 0 012.007-1.24h3.86m-18 0h18M2.25 13.5l1.631-9.062A2.25 2.25 0 016.1 2.25h11.8a2.25 2.25 0 012.219 1.778l1.63 9.062M2.25 13.5v6.75A2.25 2.25 0 004.5 22.5h15a2.25 2.25 0 002.25-2.25V13.5m-10.5-6h3m-3 3h3" />
+        </svg>
+        <p class="empty-text">No artworks in this category yet.</p>
+        @if (isLoggedIn()) {
+          <button class="secondary-btn" (click)="onTriggerUpload()">Upload Your First Artwork</button>
+        }
+      </div>
+    }
+  </div>
+</section>

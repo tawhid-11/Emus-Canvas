@@ -1,0 +1,106 @@
+<section id="about" class="about-section">
+  <div class="about-grid">
+    <!-- Profile Picture Uploader & Display -->
+    <div class="profile-pic-container">
+      <div class="avatar-frame animate-float">
+        @if (profile().avatar) {
+          <img [src]="profile().avatar" alt="Artist Profile Photo" class="avatar-image">
+        } @else {
+          <div class="avatar-placeholder">
+            <span class="avatar-initial">{{ profile().name.charAt(0) }}</span>
+          </div>
+        }
+        @if (isLoggedIn()) {
+          <div class="avatar-overlay">
+            <label for="profile-upload" class="avatar-upload-label">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="upload-icon">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6.827 6.175A2.31 2.31 0 015.186 7.23c-.38.054-.757.112-1.134.175C2.999 7.58 2.25 8.507 2.25 9.574V18a2.25 2.25 0 002.25 2.25h15A2.25 2.25 0 0021.75 18V9.574c0-1.067-.75-1.994-1.802-2.169a47.865 47.865 0 00-1.134-.175 2.31 2.31 0 01-1.64-1.055l-.822-1.316a2.192 2.192 0 00-1.736-1.039 48.774 48.774 0 00-5.232 0 2.192 2.192 0 00-1.736 1.039l-.821 1.316z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 12.75a4.5 4.5 0 11-9 0 4.5 4.5 0 019 0zM18.75 10.5h.008v.008h-.008V10.5z" />
+              </svg>
+              <span>Change Photo</span>
+            </label>
+            <input type="file" id="profile-upload" accept="image/*" class="file-input-hidden" (change)="handleAvatarUpload($event)">
+          </div>
+        }
+      </div>
+    </div>
+
+    <!-- Bio / Passion info -->
+    <div class="profile-details-container">
+      <div class="section-badge">Meet The Artist</div>
+      <div class="profile-header-row">
+        <h2 class="artist-name">{{ profile().name }}</h2>
+        @if (isLoggedIn()) {
+          <button class="secondary-btn edit-profile-btn" (click)="openEditModal()" aria-label="Edit Profile">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="btn-icon">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0115.75 21H5.25A2.25 2.25 0 013 18.75V8.25A2.25 2.25 0 015.25 6H10" />
+            </svg>
+            <span>Edit Bio</span>
+          </button>
+        }
+      </div>
+      
+      <p class="passion-statement">{{ profile().passion }}</p>
+      
+      <div class="bio-card">
+        <p class="bio-text">{{ profile().bio }}</p>
+      </div>
+
+      <!-- Materials Highlight List -->
+      <div class="materials-highlight">
+        <span class="materials-title">Active Components & Materials:</span>
+        <div class="tag-cloud">
+          @for (medium of activeMediums(); track medium) {
+            <span class="material-tag-badge">
+              <span class="bullet"></span>
+              {{ medium }}
+            </span>
+          } @empty {
+            <span class="no-tags">No materials uploaded yet. Add artworks to populate.</span>
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INLINE EDIT PROFILE MODAL -->
+@if (isEditModalOpen()) {
+  <div class="modal-backdrop" (click)="closeEditModal()">
+    <div class="modal-content profile-edit-modal" (click)="$event.stopPropagation()">
+      <button class="close-modal-btn" (click)="closeEditModal()" aria-label="Close edit profile dialog">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <div class="upload-header">
+        <h3 class="modal-box-title">Edit Artist Profile</h3>
+        <p class="modal-box-subtitle">Keep your identity and professional information updated for visitors.</p>
+      </div>
+
+      <div class="profile-form-container">
+        <div class="form-row">
+          <div class="form-col">
+            <label for="prof-name" class="field-label">Artist Name*</label>
+            <input type="text" id="prof-name" class="text-input" [(ngModel)]="editName">
+          </div>
+          <div class="form-col">
+            <label for="prof-passion" class="field-label">Passion & Specialty</label>
+            <input type="text" id="prof-passion" class="text-input" placeholder="e.g. Cardboard Sculptures & Canvas Art" [(ngModel)]="editPassion">
+          </div>
+        </div>
+
+        <div class="form-row single-col">
+          <label for="prof-bio" class="field-label">Your Story & Bio</label>
+          <textarea id="prof-bio" class="textarea-input" rows="5" [(ngModel)]="editBio"></textarea>
+        </div>
+
+        <div class="form-actions-row">
+          <button type="button" class="secondary-btn" (click)="closeEditModal()">Cancel</button>
+          <button type="button" class="primary-btn" (click)="saveProfile()">Save Profile</button>
+        </div>
+      </div>
+    </div>
+  </div>
+}
